@@ -1,0 +1,6 @@
+[
+  {"service": "compute", "cents": 23090},
+  {"service": "storage", "cents": 7680},
+  {"service": "storage", "cents": 450},
+  {"service": "transfer", "cents": 315}
+]
