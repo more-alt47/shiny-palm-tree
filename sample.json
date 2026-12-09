@@ -1,10 +1,14 @@
 [
   {
-    "done": false,
-    "title": "Review draft"
+    "cents": 120,
+    "service": "storage"
   },
   {
-    "done": true,
-    "title": "Prepare outline"
+    "cents": 450,
+    "service": "compute"
+  },
+  {
+    "cents": 80,
+    "service": "storage"
   }
 ]

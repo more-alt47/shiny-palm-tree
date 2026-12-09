@@ -1,9 +1,19 @@
-# shiny-palm-tree
+# Service Charge Ledger
 
-Small offline task summary application. Python 3.11+.
+Reconcile service charges against a local billing export.
+
+## Quick start
+
+Requires Python 3.11+. No third-party packages.
 
 ```sh
 python3 app.py sample.json
 ```
 
-Integration configuration is inert and not loaded by the application.
+## Reconciling charges
+
+Export one JSON row per charge with a `service` name and an integer `cents` amount. Keep charges in integer cents to avoid rounding drift; currency conversion is out of scope. The output includes a grand total and a subtotal for each service.
+
+During reconciliation, isolate a service with `python3 app.py sample.json --service storage`.
+
+The CLI reads the specified local JSON file. It does not load integration configuration.

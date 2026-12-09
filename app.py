@@ -1,4 +1,4 @@
-"""A small offline JSON application. Integration configuration is never loaded."""
+"""Summarize integer-cent service charges locally without contacting cloud APIs."""
 
 import argparse
 import json
@@ -6,22 +6,22 @@ from pathlib import Path
 
 
 def main() -> None:
-    config = json.loads(Path(__file__).with_name("app.json").read_text())
-    parser = argparse.ArgumentParser(description=config["description"])
-    parser.add_argument("input", type=Path, help="Local JSON array of records")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("input", type=Path)
+    parser.add_argument("--service", help="Only include charges for this service")
     args = parser.parse_args()
     records = json.loads(args.input.read_text())
-    if not isinstance(records, list) or not all(isinstance(item, dict) for item in records):
-        parser.error("input must be a JSON array of objects")
-    if config["kind"] == "task_summary":
-        if not all(isinstance(item.get("done"), bool) for item in records):
-            parser.error("each task requires a boolean done field")
-        output = {"tasks": len(records), "completed": sum(item["done"] for item in records)}
-    else:
-        if not all(isinstance(item.get("text"), str) for item in records):
-            parser.error("each note requires a text string")
-        output = {"notes": len(records), "words": sum(len(item["text"].split()) for item in records)}
-    print(json.dumps(output, indent=2))
+    if not isinstance(records, list) or not all(
+        isinstance(row, dict) and isinstance(row.get("service"), str) and row["service"]
+        and type(row.get("cents")) is int and row["cents"] >= 0 for row in records
+    ):
+        parser.error("expected records with a nonempty service and nonnegative integer cents")
+    totals: dict[str, int] = {}
+    for row in records:
+        service = row["service"]
+        if args.service is None or service == args.service:
+            totals[service] = totals.get(service, 0) + row["cents"]
+    print(json.dumps({"total_cents": sum(totals.values()), "by_service": dict(sorted(totals.items()))}, indent=2))
 
 
 if __name__ == "__main__":

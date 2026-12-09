@@ -1,4 +1,4 @@
 {
-  "description": "shiny palm tree",
-  "kind": "task_summary"
+  "description": "Reconcile service charges against a local billing export.",
+  "kind": "cost_report"
 }
